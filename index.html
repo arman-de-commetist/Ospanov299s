@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QuietSpace — пространство для интровертов</title>
+  <meta name="description" content="Тихое, уютное и полезное пространство для интровертов: статьи, упражнения, события без шума и давления, поддерживающее сообщество." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%8C%99%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="sr-only" href="#main">К содержанию</a>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>QuietSpace</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Главная навигация">
+        <a href="#about">О проекте</a>
+        <a href="#tools">Инструменты</a>
+        <a href="#articles">Статьи</a>
+        <a href="#events">События</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="mobile-nav show-sm">
+        <button class="ghost-btn" id="menuBtn" aria-controls="drawer" aria-expanded="false">Меню</button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:10px">
+        <button class="ghost-btn" id="themeToggle" aria-pressed="false" title="Переключить тему">🌓</button>
+        <a class="primary-btn hide-sm" href="#newsletter">Присоединиться</a>
+      </div>
+    </div>
+  </header>
+
+  <aside id="drawer" class="drawer" aria-hidden="true" aria-label="Мобильное меню">
+    <a href="#about">О проекте</a>
+    <a href="#tools">Инструменты</a>
+    <a href="#articles">Статьи</a>
+    <a href="#events">События</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Контакты</a>
+  </aside>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div>
+          <span class="chip">💫 Тихо. Уютно. По-настоящему ваше место.</span>
+          <h1>QuietSpace — пространство для интровертов</h1>
+          <p>Без лишнего шума и давления. Здесь вы найдёте инструменты для бережной социализации, вдохновение для личных проектов и сообщество, уважающее границы.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a class="primary-btn" href="#tools">Попробовать инструменты</a>
+            <a class="ghost-btn" href="#articles">Читать статьи</a>
+          </div>
+        </div>
+        <div class="hero-visual" role="img" aria-label="Абстрактная спокойная иллюстрация"></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <h2>О проекте</h2>
+          <p>Создан интровертами для интровертов</p>
+        </div>
+        <div class="grid cards">
+          <article class="card">
+            <h3>🤫 Уважение границ</h3>
+            <p>Никаких навязчивых уведомлений или бесконечных лент. Только то, что вы выбираете.</p>
+          </article>
+          <article class="card">
+            <h3>🧭 Лёгкая навигация</h3>
+            <p>Простой интерфейс с фокусом на содержании: статьи, упражнения, события.</p>
+          </article>
+          <article class="card">
+            <h3>🛡️ Приватность</h3>
+            <p>Страницы работают локально — ваши данные остаются у вас. Поддержка офлайн-режима (через PWA, см. комментарии коду).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="container">
+        <div class="section-title">
+          <h2>Инструменты для спокойной жизни</h2>
+          <p>Небольшие практики и утилиты прямо в браузере</p>
+        </div>
+
+        <div class="grid cards">
+          <article class="card" aria-labelledby="timerTitle">
+            <h3 id="timerTitle">⏳ Таймер тихой фокусировки</h3>
+            <p style="margin-bottom:12px">Помодоро без звуков: мягкая вибрация/визуальный сигнал.</p>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <label class="sr-only" for="minutes">Минуты</label>
+              <input id="minutes" class="input" type="number" min="1" max="120" value="25" style="max-width:110px"/>
+              <button class="primary-btn" id="startPomodoro">Старт</button>
+              <button class="ghost-btn" id="stopPomodoro">Стоп</button>
+            </div>
+            <div id="pomodoroStatus" aria-live="polite" style="margin-top:10px; color:var(--muted)">Ожидание…</div>
+          </article>
+
+          <article class="card" aria-labelledby="journalTitle">
+            <h3 id="journalTitle">📓 Карманный дневник</h3>
+            <p style="margin-bottom:12px">Короткие записи сохраняются в вашем браузере.</p>
+            <textarea id="journalText" class="input" rows="4" placeholder="Что сегодня порадовало?" style="resize:vertical"></textarea>
+            <div style="display:flex; gap:8px; margin-top:8px">
+              <button class="primary-btn" id="saveJournal">Сохранить</button>
+              <button class="ghost-btn" id="clearJournal">Очистить</button>
+            </div>
+            <div id="journalSaved" aria-live="polite" style="margin-top:10px; color:var(--muted)"></div>
+          </article>
+
+          <article class="card" aria-labelledby="checklistTitle">
+            <h3 id="checklistTitle">🧾 Чеклист энергии</h3>
+            <p style="margin-bottom:12px">Отмечайте, что наполняет/забирает силы.</p>
+            <div class="list" id="energyList"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="articles">
+      <div class="container">
+        <div class="section-title">
+          <h2>Подборка статей</h2>
+          <p>Коротко и без кликабейта</p>
+        </div>
+        <div class="list">
+          <div class="item">
+            <div class="badge">5 мин</div>
+            <div>
+              <h3 style="margin:0">Как говорить «нет» без чувства вины</h3>
+              <p style="margin:.2rem 0 0; color:var(--muted)">Три мягких формулы отказа и как их применять.</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="badge">7 мин</div>
+            <div>
+              <h3 style="margin:0">Мини‑социализация: маленькие шаги</h3>
+              <p style="margin:.2rem 0 0; color:var(--muted)">Сценарии для коротких, но тёплых контактов.</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="badge">4 мин</div>
+            <div>
+              <h3 style="margin:0">Ваши границы — ваша ответственность</h3>
+              <p style="margin:.2rem 0 0; color:var(--muted)">Как замечать ранние сигналы перегруза.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="container">
+        <div class="section-title">
+          <h2>События без шума</h2>
+          <p>Онлайн-встречи, чтения, совместная тишина</p>
+        </div>
+        <div class="grid cards">
+          <article class="card">
+            <h3>📚 Тихие чтения (онлайн)</h3>
+            <p>60 минут совместного чтения. Камеры/микрофоны по желанию.</p>
+            <button class="ghost-btn" data-modal-open="#modalEvent1">Подробнее</button>
+          </article>
+          <article class="card">
+            <h3>💻 Ко‑фокус</h3>
+            <p>Параллельная работа с лёгкой структурой: 25/5, без разговоров.</p>
+            <button class="ghost-btn" data-modal-open="#modalEvent2">Подробнее</button>
+          </article>
+          <article class="card">
+            <h3>🌿 Прогулка в наушниках</h3>
+            <p>Асинхронный формат: бережные задания в телеграм‑боте.</p>
+            <button class="ghost-btn" data-modal-open="#modalEvent3">Подробнее</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-title">
+          <h2>FAQ</h2>
+          <p>Короткие ответы на важные вопросы</p>
+        </div>
+        <div class="accordion">
+          <details>
+            <summary><strong>Нужно ли регистрироваться?</strong></summary>
+            <p>Нет. Большинство функций работает локально и офлайн. Для рассылки — только e‑mail.</p>
+          </details>
+          <details>
+            <summary><strong>Где хранятся мои записи?</strong></summary>
+            <p>В локальном хранилище вашего браузера (LocalStorage). Вы можете очистить их в один клик.</p>
+          </details>
+          <details>
+            <summary><strong>Можно ли переключить тему?</strong></summary>
+            <p>Да, светлая/тёмная темы доступны и запоминаются.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsletter" class="container">
+      <div class="newsletter">
+        <div>
+          <h2 style="margin:.2rem 0 6px">Подписка на тихую рассылку</h2>
+          <p style="margin:0; color:var(--muted)">Редко и по делу: одна идея, одно упражнение, одна рекомендация.</p>
+        </div>
+        <form id="subscribeForm" aria-label="Форма подписки">
+          <label class="sr-only" for="email">E‑mail</label>
+          <input id="email" class="input" type="email" placeholder="you@example.com" required />
+          <button class="primary-btn" type="submit">Подписаться</button>
+        </form>
+      </div>
+      <p id="subscribeMsg" aria-live="polite" style="margin-top:10px; color:var(--muted)"></p>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>Связаться</h2>
+          <p>Напишите нам пару строк — ответим спокойно и без спешки</p>
+        </div>
+        <form id="contactForm" class="grid" style="grid-template-columns:1fr 1fr">
+          <div class="grid" style="gap:10px">
+            <label>
+              Имя
+              <input class="input" name="name" required placeholder="Как к вам обращаться"/>
+            </label>
+            <label>
+              E‑mail
+              <input class="input" type="email" name="cemail" required placeholder="you@example.com"/>
+            </label>
+          </div>
+          <label style="grid-column:1 / -1">
+            Сообщение
+            <textarea class="input" name="message" rows="4" required placeholder="Расскажите, чем можем помочь"></textarea>
+          </label>
+          <div style="display:flex; gap:10px; align-items:center">
+            <button class="primary-btn" type="submit">Отправить</button>
+            <span id="contactMsg" style="color:var(--muted)"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Модальные окна событий -->
+    <dialog id="modalEvent1" class="modal">
+      <h3>📚 Тихие чтения</h3>
+      <p>Каждую субботу в 11:00 по местному времени. Встреча проходит в формате silent‑zoom: все в наушниках, без разговоров. В конце — опциональное деление впечатлениями в чате.</p>
+      <form method="dialog" style="text-align:right">
+        <button class="primary-btn">Закрыть</button>
+      </form>
+    </dialog>
+    <dialog id="modalEvent2" class="modal">
+      <h3>💻 Ко‑фокус</h3>
+      <p>Ежедневные слоты: 9:00, 14:00, 20:00. Ритуал: 25 минут работаем, 5 минут отдыхаем. Напоминание — только визуальное.</p>
+      <form method="dialog" style="text-align:right">
+        <button class="primary-btn">Закрыть</button>
+      </form>
+    </dialog>
+    <dialog id="modalEvent3" class="modal">
+      <h3>🌿 Прогулка в наушниках</h3>
+      <p>Недельный маршрут с бережными заданиями. Ежедневные короткие подсказки и плейлист фоновой музыки.</p>
+      <form method="dialog" style="text-align:right">
+        <button class="primary-btn">Закрыть</button>
+      </form>
+    </dialog>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>
+        <div class="brand" style="margin-bottom:8px">
+          <div class="logo" aria-hidden="true"></div>
+          <strong>QuietSpace</strong>
+        </div>
+        <p>Тихое пространство в шумном мире. Бережность, автономность, уважение к себе и другим.</p>
+      </div>
+      <div>
+        <h4 style="margin:0 0 8px">Разделы</h4>
+        <ul class="foot-list">
+          <li><a href="#about">О проекте</a></li>
+          <li><a href="#tools">Инструменты</a></li>
+          <li><a href="#articles">Статьи</a></li>
+          <li><a href="#events">События</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin:0 0 8px">Техническое</h4>
+        <ul class="foot-list">
+          <li><a href="#" id="exportData">Экспорт моих данных</a></li>
+          <li><a href="#" id="clearAll">Сброс локальных данных</a></li>
+          <li><a href="#" id="installPWA">Установить как приложение</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
